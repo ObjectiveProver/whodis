@@ -52,7 +52,7 @@ func check(r *report, bin string) error {
 		return err
 	}
 	if fresh.timedOut {
-		r.add(skip, "the answer in your own home: not asked, since it would run too long there too")
+		r.add(skip, "in the user's home: not asked, since it would run too long there too")
 		return nil
 	}
 
@@ -62,10 +62,10 @@ func check(r *report, bin string) error {
 	}
 	a := ask(bin, cwd, os.Environ())
 	if a.problem != "" {
-		r.add(fail, "in your home: %s", a.problem)
+		r.add(fail, "in the user's home: %s", a.problem)
 		return nil
 	}
-	r.add(pass, "in your home: answers with one JSON object")
+	r.add(pass, "in the user's home: answers with one JSON object")
 	if a.took > slow {
 		r.add(warn, "took %d ms to answer; it should take far less than %s", a.took.Milliseconds(), timeout)
 	}

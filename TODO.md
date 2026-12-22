@@ -1,11 +1,9 @@
 # To do
 
-**The rule (Jaime, 2026-12-21):** whodis doesn't provide or set information by itself. The service owns its
-information (port, paths, settings). whodis takes what already exists and exposes it, and ServiceMan and
-CaddyMan read it.
-
-**Decided (2026-12-22):** whodis is a contract (`CONTRACT.md`) with a checker (`whodis check`), not a shared
-module. Each project has its own code for it. What's left is moving the projects off the Go module.
+whodis is a contract (`CONTRACT.md`) with a checker (`whodis check`), not a shared module. It doesn't provide or
+set information by itself: the service owns its port, paths and settings, `whodis` exposes what already exists,
+and ServiceMan and CaddyMan read it. Each project has its own code for its side of the contract, so that it
+stays self-contained. What remains is moving the projects off the Go module.
 
 ## In this order
 

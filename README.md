@@ -52,7 +52,7 @@ report starts with one of these:
 
 The exit status is 0 if the service follows the contract, 1 if it doesn't, and 2 if it couldn't be checked.
 
-The service is asked with `cinema whodis`, first in an empty temporary home and then in yours. It is never
+The service is asked with `cinema whodis`, first in an empty temporary home and then in the user's. It is never
 started, and its health check is tried only if it is already running. So the checker can't see how the service
 behaves when it starts, for example whether it saves a port that came from an environment variable. The contract
 lists [what each service should test itself](CONTRACT.md#checking-a-service).
@@ -60,8 +60,8 @@ lists [what each service should test itself](CONTRACT.md#checking-a-service).
 ## The Go module
 
 The Go package in this repository (`whodis.go` and `configfile/`) is the library that came before the contract.
-It is only here until the programs that import it have their own code, and will then be removed. Don't use it in
-anything new: it doesn't know `"pending"`, and rejects an answer that has it as the port.
+It is only here until the programs that import it have their own code, and will then be removed. New
+programs should not use it: it doesn't know `"pending"`, and rejects an answer that has it as the port.
 
 ## Development
 
