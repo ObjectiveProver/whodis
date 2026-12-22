@@ -60,8 +60,7 @@ lists [what each service should test itself](CONTRACT.md#checking-a-service).
 ## The Go module
 
 The Go package in this repository (`whodis.go` and `configfile/`) is the library that came before the contract.
-It is only here until the programs that import it have their own code, and will then be removed. New
-programs should not use it: it doesn't know `"pending"`, and rejects an answer that has it as the port.
+No program imports it any more, and it will be removed. New programs should not use it: it doesn't know `"pending"`, and rejects an answer that has it as the port.
 
 ## Development
 
