@@ -209,4 +209,4 @@ Every change to this document that affects services or consumers raises the vers
 
 | Version | Date | Changes |
 |---|---|---|
-| 1.0 | 2026-12-22 | First written contract. Based on version 1 of the whodis Go module, with `"pending"` for values that aren't defined yet, where the module had `"port": null`. |
+| 1.0 | 2026-12-22 | First written contract. It replaces the whodis Go library and keeps its format, except that values that aren't defined yet are `"pending"`, where the library had `"port": null`. |

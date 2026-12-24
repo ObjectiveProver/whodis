@@ -24,12 +24,12 @@ per-app configuration to write by hand.
 }
 ```
 
-This repository has two things:
+This repository is a specification, not a library:
 
-- **[CONTRACT.md](CONTRACT.md)**, the specification: what a service must answer, and how a tool must read it.
-  There is no library to import. Each service and tool implements the contract on its own, in whatever way
-  suits it.
-- **`whodis check`**, a program that tells whether a service follows the contract.
+- **[CONTRACT.md](CONTRACT.md)** says what a service must answer, and how a tool must read it. Each service and
+  tool implements it with its own code, in whatever language and way suits it.
+- **`whodis check`** (`cmd/whodis`) is a program that tells whether a service follows the contract. No service or
+  tool needs it to run.
 
 ## Checking a service
 
@@ -57,15 +57,10 @@ started, and its health check is tried only if it is already running. So the che
 behaves when it starts, for example whether it saves a port that came from an environment variable. The contract
 lists [what each service should test itself](CONTRACT.md#checking-a-service).
 
-## The Go module
-
-The Go package in this repository (`whodis.go` and `configfile/`) is the library that came before the contract.
-No program imports it any more, and it will be removed. New programs should not use it: it doesn't know `"pending"`, and rejects an answer that has it as the port.
-
 ## Development
 
 ```
-make test    # go vet + go test
+make test    # go vet + go test, for the checker
 ```
 
 ## License
