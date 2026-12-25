@@ -1,6 +1,6 @@
 # The whodis contract
 
-**Version 1.0** (2026-12-22)
+**Version 1.1** (2026-12-25)
 
 A service that follows this contract answers `<binary> whodis` with one JSON object describing itself. Tools
 read that answer to set the service up without being told anything about it: ServiceMan writes its systemd
@@ -156,8 +156,13 @@ A consumer:
 6. **Must** connect to `127.0.0.1`, never `localhost`, which can resolve to `::1` first.
 7. **Must** treat `"pending"` as "not defined yet", never as a value (such as a path) or as "none". It doesn't
    assume a value, and asks again later.
-8. May remember an answer while the three files listed above are unchanged, including one that didn't exist
-   and still doesn't.
+8. May remember an answer while the three files listed above are unchanged since it asked, including one that
+   didn't exist and still doesn't. If one of them changed while the service was answering, the answer may be
+   older than the file, so the consumer asks again.
+9. **Must not** remember for more than 30 seconds that a program it ran gave no usable answer (rule 3). The
+   cause can pass, such as a config file that can't be read, and without an answer the consumer doesn't know
+   which files to watch. That an executable doesn't contain the text `whodis` can be remembered until the
+   executable changes.
 
 ## Checking a service
 
@@ -210,3 +215,4 @@ Every change to this document that affects services or consumers raises the vers
 | Version | Date | Changes |
 |---|---|---|
 | 1.0 | 2026-12-22 | First written contract. It replaces the whodis Go library and keeps its format, except that values that aren't defined yet are `"pending"`, where the library had `"port": null`. |
+| 1.1 | 2026-12-25 | Rules for consumers: a failed answer is remembered for 30 seconds at most (rule 9), and an answer isn't remembered if a file it depends on changed meanwhile (rule 8). Nothing changes for services. |

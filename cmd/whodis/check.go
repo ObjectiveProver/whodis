@@ -24,7 +24,7 @@ import (
 )
 
 const (
-	contract = "1.0" // the version of CONTRACT.md this checks
+	contract = "1.1" // the version of CONTRACT.md this checks
 	major    = 1     // what the "whodis" key must say
 	command  = "whodis"
 
